@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavrick AI Agent</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Mavrick AI</h1>
+            <span class="badge">Multi-Agent</span>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <label for="apiKey">OpenRouter / Gemini API Key</label>
+                <input type="password" id="apiKey" placeholder="sk-or-..." />
+            </div>
+
+            <div class="input-group">
+                <label for="modelSelect">Model</label>
+                <select id="modelSelect">
+                    <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)</option>
+                    <option value="google/gemini-exp-1206:free">Gemini Exp 1206 (Free)</option>
+                    <option value="meta-llama/llama-3.2-11b-vision-instruct:free">Llama 3.2 11B (Free)</option>
+                    <option value="meta-llama/llama-3-8b-instruct:free">Llama 3 8B (Free)</option>
+                    <option value="microsoft/phi-3-medium-128k-instruct:free">Phi 3 Medium (Free)</option>
+                    <option value="huggingfaceh4/zephyr-7b-beta:free">Zephyr 7B (Free)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="docUrl">Documentation URL</label>
+                <input type="url" id="docUrl" placeholder="https://ui.shadcn.com/docs/..." />
+            </div>
+
+            <div class="input-group">
+                <label for="taskInput">Your Task</label>
+                <textarea id="taskInput" placeholder="E.g., Create a responsive card component..."></textarea>
+            </div>
+
+            <button id="startBtn" class="primary-btn">
+                <span>Deploy Agents</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+
+            <div id="statusArea" class="status-area hidden">
+                <h3>Agent Activity</h3>
+                <div id="logs" class="logs"></div>
+            </div>
+
+            <div id="resultArea" class="result-area hidden">
+                <h3>Generated Code</h3>
+                <pre><code id="codeOutput"></code></pre>
+                <button id="copyBtn" class="secondary-btn">Copy Code</button>
+            </div>
+        </main>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

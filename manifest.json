@@ -1,0 +1,51 @@
+{
+    "manifest_version": 3,
+    "name": "Mavrick: Agentic AI Coder",
+    "version": "1.0.0",
+    "description": "Multi-agent system for automated code generation from documentation.",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "sidePanel"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "src/background/main.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "src/popup/index.html",
+        "default_title": "Mavrick AI"
+    },
+    "icons": {
+        "16": "images/folder-githb.png",
+        "48": "images/folder-githb.png",
+        "128": "images/folder-githb.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content/content.js"
+            ],
+            "css": [
+                "src/content/styles.css"
+            ]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/content/styles.css"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}
